@@ -4,24 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://dlvrd.my.salesforce.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://dlvrd.my.salesforce.com https://dlvrd--sandbox.sandbox.my.salesforce.com; form-action 'none'; base-uri 'none'">
 <title>DLVRD Salesforce token</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-org="production">
 <main>
   <h1>DLVRD Salesforce token</h1>
-  <p class="sub">Emergency use only. Signs you in to Salesforce and shows a short-lived access token to paste into Claude's secure credential form. Nothing is stored or sent anywhere except Salesforce.</p>
+  <p class="sub">For a job Stefan has commissioned. Signs you in to Salesforce and shows a short-lived access token to paste into Claude's secure credential form. Nothing is stored or sent anywhere except Salesforce.</p>
 
   <section id="start" hidden>
-    <button id="go" type="button">Sign in to Salesforce</button>
-    <p class="note">You will sign in as the admin user, with MFA. The token lasts 30 minutes at most.</p>
+    <div class="switch" role="radiogroup" aria-label="Org">
+      <button id="pick-production" type="button" role="radio" aria-checked="true">Production</button>
+      <button id="pick-sandbox" type="button" role="radio" aria-checked="false">Sandbox</button>
+    </div>
+    <p class="banner" id="banner">PRODUCTION</p>
+    <button id="go" type="button">Sign in to Production</button>
+    <p class="note">Choose the org the job is for. Sandbox shows this page dark, Production light. Bookmark <b>?org=sandbox</b> to open straight on Sandbox. You will sign in as that org's admin user, with MFA. The token lasts 30 minutes at most.</p>
     <p class="note"><b>Open this page in a private tab.</b> Signing in also signs this browser in to Salesforce as admin. Closing a private tab ends that sign-in.</p>
   </section>
 
   <section id="busy" hidden><p>Exchanging the sign-in code…</p></section>
 
   <section id="done" hidden>
+    <p class="banner" id="which"></p>
     <label for="token">Access token</label>
     <textarea id="token" readonly rows="4" spellcheck="false" autocomplete="off"></textarea>
     <div class="row">

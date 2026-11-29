@@ -1,5 +1,7 @@
-:root { --bg:#fff; --fg:#1b1b1b; --muted:#5c5c5c; --accent:#0b5cad; --err:#a4262c; --line:#d6d6d6; }
-@media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#ececec; --muted:#a8a8a8; --accent:#6ea8ff; --err:#ff8a8a; --line:#333; } }
+/* Fixed per-org themes, deliberately NOT following the device's dark mode:
+   Production is always light, Sandbox always dark, so the two cannot be confused. */
+:root, body[data-org="production"] { --bg:#fff; --fg:#1b1b1b; --muted:#5c5c5c; --accent:#0b5cad; --err:#a4262c; --line:#d6d6d6; --flag:#b42318; }
+body[data-org="sandbox"] { --bg:#121417; --fg:#ececec; --muted:#a8a8a8; --accent:#6ea8ff; --err:#ff8a8a; --line:#333; --flag:#2e9d5b; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width:34rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
@@ -11,3 +13,8 @@ button.secondary { background:transparent; color:var(--accent); border:1px solid
 label { display:block; font-weight:600; margin:.8rem 0 .3rem; }
 textarea { width:100%; font:13px/1.3 ui-monospace, Menlo, monospace; padding:.6rem; border:1px solid var(--line); border-radius:.4rem; background:transparent; color:var(--fg); word-break:break-all; }
 .err { color:var(--err); }
+.banner { margin:.6rem 0; padding:.5rem .75rem; border-radius:.4rem; background:var(--flag); color:#fff; font-weight:800; letter-spacing:.08em; text-align:center; }
+.switch { display:flex; gap:0; margin:.4rem 0; border:1px solid var(--accent); border-radius:.5rem; overflow:hidden; }
+.switch button { margin:0; border-radius:0; background:transparent; color:var(--accent); }
+.switch button[aria-checked="true"] { background:var(--accent); color:var(--bg); font-weight:700; }
+body[data-org="sandbox"] button:not(.secondary):not([role="radio"]) { color:#121417; }
