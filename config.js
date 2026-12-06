@@ -15,9 +15,9 @@ window.SF_TOKEN_CONFIG = {
     sandbox: {
       label: 'Sandbox',
       loginHost: 'https://dlvrd--sandbox.sandbox.my.salesforce.com',
-      // The sandbox copy of DLVRD_Remote_Token. Until its Consumer Key is set,
-      // the Sandbox button refuses with "not configured yet".
-      clientId: 'REPLACE_WITH_SANDBOX_CONSUMER_KEY'
+      // External Client App DLVRD_Remote_Token in dlvrd--sandbox (4 Dec 2026,
+      // app 0xIiI0000001a7tUAA, built by the runner; revenovacomms#87).
+      clientId: '3MVG9v9NG0gEQwsIHH.OBqB706ZgQX2KI4nOQ15tQZzVlqBgP8FKEZIIyfXZdHvVttSeKbIRu9JCwA6CeCz4w'
     }
   }
 };
